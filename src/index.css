@@ -1,0 +1,18 @@
+body { font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif; margin: 0; padding: 0; }
+.header-title { padding: 16px; background: #222; color: #fff; font-size: 20px; }
+.main-content { padding: 16px; }
+.features { margin-top: 12px; }
+.form { border: 1px solid #eee; padding: 12px; border-radius: 8px; }
+.add-button, .submit-button { margin-top: 10px; padding: 8px 16px; }
+.review-table { margin-top: 16px; }
+.hidden { display: none; }
+.table { width: 100%; }
+.action-btn { padding: 6px 10px; }
+.deleted { background: #f7dede; }
+.section-divider { height: 1px; background: #eee; margin: 10px 0; }
+.modal { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.3); display:none; }
+.modal.shown { display:block; }
+.modal .modal-content { background:#fff; margin:10vh auto; padding:20px; width: 80%; max-width: 720px; border-radius: 8px; }
+.spinner { width:24px; height:24px; border: 2px solid #ccc; border-top-color: #333; border-radius:50%; animation: spin 1s linear infinite; display:none; }
+.spinner.shown { display:inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }

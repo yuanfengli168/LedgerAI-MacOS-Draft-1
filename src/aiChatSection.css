@@ -1,0 +1,9 @@
+.ai-chatbox-container{border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:12px}
+.ai-chatbox-messages{height:220px;overflow:auto;background:#fafafa;border:1px solid #eee;border-radius:6px;padding:8px}
+.ai-message.user{color:#222;margin:6px 0}
+.ai-message.ai{color:#0a5;margin:6px 0}
+.ai-chatbox-input-row{display:flex;gap:8px;margin-top:8px}
+.ai-chatbox-input{flex:1;padding:6px}
+.ai-chatbox-submit{padding:6px 12px}
+.ai-chatbox-blinker{animation:blink 1s steps(2, start) infinite}
+@keyframes blink{to{visibility:hidden}}

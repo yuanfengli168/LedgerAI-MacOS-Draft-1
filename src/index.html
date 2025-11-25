@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerAI Desktop</title>
+  <link rel="stylesheet" href="./index.css" />
+  <link rel="stylesheet" href="./aiChatSection.css" />
+</head>
+<body>
+  <header class="header-title">Ledger-AI Desktop</header>
+  <main class="main-content">
+    <div class="intro">
+      <h2>Welcome to Ledger-AI (Offline)</h2>
+      <p>Upload CSVs or add manual entries. Review, confirm, and chat locally.</p>
+    </div>
+
+    <div class="features">
+      <h2>Features</h2>
+      <p>Adding your incomes or spendings here</p>
+      <div class="form">
+        <form id="mainForm" action="">
+          <div class="inputs">
+            <div class="date-range">
+              <span>Start Date</span>
+              <input type="date" name="startDate" id="startDate" />
+              <span>End Date</span>
+              <input type="date" name="endDate" id="endDate" />
+            </div>
+
+            <div class="input-item">
+              <select name="type" id="inputType">
+                <option value="excel">Upload CSV</option>
+                <option value="manual">Manual Inputs</option>
+              </select>
+              <div class="input-variants">
+                <div class="manual-inputs" id="manualInputs" style="display:none;">
+                  <p>Description</p>
+                  <input type="text" name="description" placeholder="Description">
+                  <input type="number" step="0.01" name="spending" placeholder="Total Spending">
+                  <select name="spending-currency">
+                    <option value="sgd">SGD</option>
+                    <option value="usd">USD</option>
+                    <option value="rmb">RMB</option>
+                  </select>
+                  <input type="number" step="0.01" name="income" placeholder="Total Income">
+                  <select name="income-currency">
+                    <option value="sgd">SGD</option>
+                    <option value="usd">USD</option>
+                    <option value="rmb">RMB</option>
+                  </select>
+                </div>
+                <div class="excel-inputs" id="excelInputs">
+                  <input type="text" name="description" placeholder="Description (e.g. File 1, Currency: usd, description: chase)">
+                  <input type="file" name="excel-file" accept=".csv">
+                  <span>Currency:</span>
+                  <select name="file-currency">
+                    <option value="sgd">SGD</option>
+                    <option value="usd">USD</option>
+                    <option value="rmb">RMB</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="add-button-div">
+            <button class="add-button" type="button" id="addInputBtn">Add Inputs</button>
+          </div>
+          <button class="submit-button" type="submit">Submit the whole Forms</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="review-table hidden"></div>
+    <div class="AI-chat-section hidden"></div>
+  </main>
+
+  <footer class="footer-content"></footer>
+
+  <div class="modal hidden">
+    <div class="modal-content">
+      <span class="close-button">&times;</span>
+      <div class="summary-details">
+        <div class="spinner shown"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./listeners.js"></script>
+  <script src="./api.js"></script>
+  <script src="./aiChatSection.js"></script>
+  <script src="./utils.js"></script>
+  <script>
+    // default local date helpers
+    (function() {
+      const startEl = document.getElementById('startDate');
+      const endEl = document.getElementById('endDate');
+      const today = new Date();
+      const first = new Date(today.getFullYear(), today.getMonth(), 1);
+      const last = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+      const fmt = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      if (startEl) startEl.value = fmt(first);
+      if (endEl) endEl.value = fmt(last);
+
+      const typeSel = document.getElementById('inputType');
+      const manualDiv = document.getElementById('manualInputs');
+      const excelDiv = document.getElementById('excelInputs');
+      function toggle() {
+        if (typeSel.value === 'manual') {
+          manualDiv.style.display = 'block';
+          excelDiv.style.display = 'none';
+        } else {
+          manualDiv.style.display = 'none';
+          excelDiv.style.display = 'block';
+        }
+      }
+      typeSel.addEventListener('change', toggle);
+      toggle();
+    })();
+  </script>
+</body>
+</html>

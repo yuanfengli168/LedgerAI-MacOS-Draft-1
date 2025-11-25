@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+
+# Node / Tauri frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+package-lock.json
+
+# Tauri / Rust
+/target/
+src-tauri/target/
+/dist/
+
+# Python backend
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pytest_cache/
+
+# Env / secrets
+.env
+
+# Editors/OS
+.vscode/
+.idea/
